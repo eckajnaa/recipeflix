@@ -1,0 +1,191 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #181c1c;
+  --font-dm-sans: DM Sans, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: "DM Sans", serif;
+    font-optical-sizing: auto;
+    background: #181c1c;
+  }
+
+  main {
+    @apply min-h-screen relative bg-primary;
+  }
+
+  header {
+    @apply sm:mt-10 mt-5;
+  }
+
+  header img {
+    @apply w-full max-w-lg h-auto object-contain mx-auto drop-shadow-md;
+  } 
+}
+
+@layer components {
+  .wrapper {
+    @apply absolute inset-0 bg-black/40 pt-12 text-white;
+
+    & .extra-hero {
+      @apply flex justify-center items-center mt-10 gap-6;
+    }
+
+    & .search-bt {
+      @apply bg-gradient font-semibold px-6 py-3 rounded-lg shadow-md transition duration-300 hover:opacity-90 cursor-pointer;
+    }
+
+    & h1 {
+      @apply mx-auto max-w-4xl text-center text-5xl font-bold leading-tight tracking-[-1%] sm:text-[64px] sm:leading-[76px];
+    }
+
+    & h2 {
+      @apply text-2xl font-bold sm:text-3xl;
+    } 
+
+    & h3 {
+      @apply mt-5 font-medium text-center text-3xl;
+    }
+
+    & h4 {
+      @apply font-semibold text-lg;
+    }
+
+    .logo-appname {
+      @apply flex items-center justify-center space-x-2 mb-4 pb-4;
+
+      & h5 {
+        @apply text-center font-bold text-xl tracking-tight;
+      }
+
+      & img {
+        @apply w-8 h-8 inline-block leading-none object-contain relative top-[1px];
+      }
+    }
+  }
+
+  .hero {
+    @apply relative w-full h-[60vh];
+
+    & img {
+      @apply w-full h-full object-cover;
+    }
+  }
+
+  .search-section {
+    @apply bg-[#14161a] w-full h-[40vh] flex pt-10 items-center flex-col text-white;
+
+    & h4 {
+      @apply text-center text-3xl font-bold text-white mb-5;
+    }
+
+    & h5 {
+      @apply text-gray-400 font-medium text-[20px] mb-8;
+    }
+
+    & .search {
+      @apply bg-[#201c1c] w-100 flex gap-4 justify-center items-center pl-3 pr-5 py-2 mb-5 rounded-lg border border-gray-700 focus-within:ring-1 focus-within:ring-amber-700;
+      
+      & img {
+        @apply w-5 h-5;
+      }
+
+      & input {
+        @apply w-full justify-center outline-none border-none items-center;
+      }
+    }
+
+    & .popular-categories {
+      @apply text-white flex flex-col w-[41rem] gap-2 mt-2;
+      
+
+      & .categ-logoapp {
+        @apply flex gap-2;
+
+        & img {
+          @apply w-4 h-4 inline-block mt-0.5;
+        }
+  
+        & p {
+          @apply text-gray-400 text-sm;
+        }
+
+      }
+
+      & .category-bts {
+        @apply flex flex-row gap-2 justify-between;
+
+        & button {
+          @apply text-white items-center justify-center bg-[#14161a] border border-gray-700 px-3 py-1 rounded-xl text-sm cursor-pointer;
+        }
+      }
+    }
+
+  }
+
+  .body {
+    @apply text-center bg-[#16181c] w-full flex flex-col items-center justify-center pb-20;
+
+    & .body-header {
+      @apply mt-20 items-center mb-10;
+
+      & h4 {
+        @apply text-3xl font-bold text-white mb-4;
+      }
+
+      & h5 {
+        @apply text-gray-400 font-medium text-[20px] mb-8;
+      }
+    }
+
+    & .all-recipes {
+      @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 px-6 mx-20;
+
+      & #food-result {
+        @apply text-2xl text-white justify-center text-center;
+      }
+
+      & .meal-card {
+        @apply bg-[#201c1c] rounded-2xl h-[400px] w-[320px] items-center;
+
+        & img {
+          @apply h-[50%] w-full rounded-t-2xl;
+        }
+
+        & h3 {
+          @apply text-white font-semibold text-xl p-1 mt-3 mb-2 mx-1 text-balance leading-tight text-[clamp(0.9rem,2vw,1.125rem)];
+        }
+
+        .meal-desc {
+          @apply text-sm text-gray-400 line-clamp-3 m-5;
+        }
+
+        & .meal-deets {
+          @apply flex flex-row items-center gap-2 justify-center justify-around;
+          
+          & img {
+            @apply h-6 w-6;
+          }
+
+          & p {
+            @apply text-white text-sm;
+          }
+        
+        }
+      }
+    }
+  }
+}
+
+@utility text-gradient {
+  @apply bg-linear-to-r from-[#ffb347] via-[#ff7e5f] to-[#ff512f] bg-clip-text text-transparent;
+}
+
+@utility bg-gradient {
+  @apply bg-gradient-to-r from-[#ffb347] via-[#ff7e5f] to-[#ff512f];
+}
